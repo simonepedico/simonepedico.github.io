@@ -3,7 +3,7 @@ window.SITE_DATA = {
   profile: {
     name: 'Simone Pedico', brand: 'SIMONE PEDICO / PERSONAL PAGE', shortRole: 'Geometry Processing · Machine Learning · Computer Vision',
     title: 'PhD Student in Computer Science',
-    headline: ['PhD student, Computer Science.', '“We used to look up at the sky', 'and wonder at our place in the stars.”'],
+    headline: ['PhD student, Computer Science.', 'Making things in 3D'],
     bio: 'First-year PhD student at the University of Milano-Bicocca (3DiG Lab), working on geometry processing and computer vision, with a focus on matching, mesh generation and 4D reconstruction.',
     affiliation: 'University of Milano-Bicocca',
     aboutTitle: 'About me.',
