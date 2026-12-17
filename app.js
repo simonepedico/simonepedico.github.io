@@ -86,7 +86,7 @@
       if(pdf){const a=el('a','paper-visual-link');a.href=pdf.href;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',`Open the PDF of ${p.title}`);visual.append(a);visual.classList.add('is-linked');}
       const content=el('div','paper-content');
       const venue=String(p.venue).includes(String(p.year))?p.venue:`${p.venue}, ${p.year}`;
-      const meta=el('p','paper-meta',`${venue}. ${p.topic}`);
+      const meta=el('p','paper-meta',venue);
       if(p.example)meta.append(el('span','example',' Fictional example'));
       content.append(meta,el('h3','',p.title),authorsLine(p.authors),el('p','paper-summary',p.summary));
       if(p.badge)content.append(el('span','badge',p.badge));
