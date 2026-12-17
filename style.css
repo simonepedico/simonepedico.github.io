@@ -1,8 +1,8 @@
 /* Hallmark · shape: slab stack (one opaque slab per piece of work, on warm paper) · genre: editorial · theme: custom (by request) · redesign: full · job: hire · idea: "a researcher's page whose work sits on the desk as solid slabs" · vibe: "quiet, printed, academic, tactile, unhurried"
- * paper: oklch(95.5% 0.008 85) · accent: oklch(31% 0.085 16) · display: Times New Roman · body: Times New Roman · hero: the about slab, portrait and its action beside name, one line and the bio · nav: a floating opaque pill, wordmark and five links · footer: the contact slab, then a quiet bottom line · imagery: the user's portrait and paper figure, one hairline height-field figure · signature: slabs that tilt up out of the page and settle as you scroll
+ * paper: oklch(95.5% 0.008 85) · accent: oklch(31% 0.085 16) · display: Times New Roman · body: Times New Roman · hero: the about slab, portrait and its action beside name, one line and the bio · nav: a floating opaque pill, wordmark and five links · footer: the contact slab, then a quiet bottom line · imagery: the user's portrait and paper figure, the 3DiG logo beside the lab text · signature: slabs that tilt up out of the page and settle as you scroll
  * axes: warm-paper/times-roman/burgundy · posture: settled · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E (one face only, by request), carried by scale, weight on two levels and the slab depth */
-/* Hallmark · dropped #home, three.min.js, scene3d.js · the user asked to remove the landing page; the torus scene was its picture, replaced by the hairline figure in the lab section (scene3d.js kept on disk) */
+/* Hallmark · dropped #home, three.min.js, scene3d.js · the user asked to remove the landing page; the torus scene was its picture (scene3d.js kept on disk); the hairline figure in the lab section was later removed at the owner's request */
 /* Hallmark · reworded "About me." to "Simone Pedico", "Published papers." to "Publications", "Personal projects." to "Personal projects", "3DiG Research Lab." to "3DiG Research Lab" · 38iii names the two-tone heads; dropped "PhD student, Computer Science. Making things in 3D" and "Recent signals" · the user asked to remove the landing page; News stays, hidden while empty */
 /* Hallmark · waive 79 · the about slab is centred in the first screen with equal room above and below · the owner asked for a compact slab, centred, with nothing of the next section in view */
 @import url("./tokens.css");
@@ -140,12 +140,13 @@ strong { font-weight: 400; color: var(--color-ink); }
 .show-more { margin-top: var(--space-xl); }
 
 /* 3DiG Lab */
-.lab-slab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; padding: var(--space-2xl); }
-.lab-copy { display: grid; gap: var(--space-lg); min-width: 0; }
+.lab-slab { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: center; padding: var(--space-2xl); }
+.lab-logo { margin: 0; display: grid; place-items: center; min-width: 0; }
+.lab-logo img { width: min(100%, 220px); height: auto; }
+.lab-copy { display: grid; gap: var(--space-lg); min-width: 0; max-width: 68ch; }
 .lab-copy h2 { font-size: var(--text-section); }
 .lab-copy p { color: var(--color-ink-2); }
 .lab-copy .actions { margin-top: var(--space-2xs); }
-.lab-figure { width: 100%; min-width: 0; aspect-ratio: 5 / 4; }
 
 /* Contact */
 .contact-slab { display: grid; gap: var(--space-lg); padding: var(--space-2xl); }
@@ -179,6 +180,9 @@ dialog pre { margin: 0 0 var(--space-lg); padding: var(--space-md); max-height: 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 60rem) {
   .about-slab, .paper, .lab-slab { grid-template-columns: minmax(0, 1fr); }
+  .lab-slab { gap: var(--space-lg); }
+  .lab-logo { order: -1; justify-items: start; }
+  .lab-logo img { width: 120px; }
   .about-slab { gap: var(--space-lg); padding: var(--space-md); min-height: 0; }
   .portrait, .about-side .portrait { aspect-ratio: 4 / 3; min-height: 0; flex: none; }
   .about-side { display: contents; }
@@ -187,7 +191,6 @@ dialog pre { margin: 0 0 var(--space-lg); padding: var(--space-md); max-height: 
   .about-text { padding: 0 var(--space-sm) var(--space-sm); }
   .lab-slab, .contact-slab { padding: var(--space-xl); }
   .paper-content { padding: 0 var(--space-xs) var(--space-xs); }
-  .lab-figure { max-width: 420px; justify-self: center; }
 }
 @media (max-width: 52rem) {
   .menu-toggle { display: inline-flex; align-items: center; }
