@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d10">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="color-scheme" content="light">
   <title>Simone Pedico / Personal page</title>
   <meta name="description" content="PhD student in Computer Science at the University of Milano-Bicocca (3DiG Lab), working on geometry processing, machine learning and computer vision.">
   <!-- Link previews (WhatsApp, Telegram, LinkedIn, Slack…): read from this static HTML, not from JavaScript. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Simone Pedico">
   <meta property="og:title" content="Simone Pedico">
-  <meta property="og:description" content="Personal page · Geometry processing and computer vision">
+  <meta property="og:description" content="Personal page of Simone Pedico, PhD student in Computer Science at the University of Milano-Bicocca.">
   <meta property="og:url" content="https://simonepedico.github.io/">
   <meta property="og:image" content="https://simonepedico.github.io/assets/share.jpg">
   <meta property="og:image:width" content="600">
@@ -20,61 +21,84 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
-  <!-- Pinned CDN; content and fallback remain available if loading fails. -->
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <script defer src="scene3d.js"></script>
+  <script defer src="motion.js"></script>
+  <script type="module" src="figure.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div id="scene" aria-hidden="true"><div class="fallback-orbit"></div></div>
   <header class="header">
-    <a class="brand" href="#home" aria-label="Home"><span class="brand-mark">◈</span><span id="brand"></span></a>
-    <button class="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span>+</span></button>
-    <nav id="navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Personal projects</a><a href="#lab">3DiG Lab</a><a href="#contact">Contact <span>↗</span></a></nav>
+    <div class="header-bar">
+      <a class="brand" href="#about" aria-label="Personal page of Simone Pedico, back to the top"><span id="brand">Personal page</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#lab">3DiG Lab</a><a href="#contact">Contact</a></nav>
+    </div>
   </header>
   <main id="main">
-    <section id="home" class="hero section">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> <span id="role-short"></span></p>
-        <p class="hero-name" id="name"></p>
-        <h1 id="headline"></h1>
-        <p class="hero-bio" id="bio"></p>
-        <p class="affiliation" id="affiliation"></p>
-        <div class="hero-actions"><a class="primary" href="#contact">Let’s connect <span>↗</span></a><span id="cv"></span></div>
-      </div>
-      
-      <div class="hero-bottom"><a href="#about">↓ &nbsp; Scroll to explore</a></div>
-    </section>
-    <section id="about" class="section content-section">
-      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2 id="about-title"></h2></div>
-      <div class="about-grid"><div class="portrait"><img id="portrait" alt="Abstract profile illustration" width="600" height="700"><span class="portrait-caption">PROFILE / <span id="portrait-label"></span></span></div><div class="about-text"><p id="about-copy"></p><p class="small-label">RESEARCH DIRECTIONS</p><div id="interests" class="tags"></div><div class="news-heading"><h3>Recent signals</h3><span class="small-label">NEWS / UPDATES</span></div><ol id="news" class="news"></ol></div></div>
-    </section>
-    <section id="publications" class="section content-section">
-      <div class="section-heading"><p class="eyebrow">02 / PUBLISHED WORK</p><div class="heading-row"><h2>Published<br><em>papers.</em></h2><p class="section-intro" id="publication-intro"></p></div></div>
-      <div class="filter-row"><div id="filters" class="filters" aria-label="Filter by research topic"></div><label class="year-label">Year <select id="year" aria-label="Filter by year"><option value="all">All years</option></select></label></div>
-      <p id="results" class="small-label" role="status" aria-live="polite"></p><div id="papers" class="papers"></div>
-    </section>
-    <section id="projects" class="section content-section">
-      <div class="section-heading"><p class="eyebrow">03 / PERSONAL PROJECTS</p><h2>Personal<br><em>projects.</em></h2></div>
-      <div class="project-grid" id="project-list"></div>
-    </section>
-    <section id="lab" class="section content-section">
-      <div class="section-heading"><p class="eyebrow">04 / RESEARCH LAB</p></div>
-      <div class="lab-grid">
-        <h2>3DiG<br><em>Research Lab.</em></h2>
-        <div class="lab-copy">
-          <p>I am part of 3DiG, the 3D Interpretation and Digital Geometry research laboratory at the University of Milano-Bicocca’s Department of Informatics, Systems and Communication (DISCo).</p>
-          <p>The lab works mainly in computer graphics, developing methods in digital geometry and advanced machine learning for geometric data. Its research spans geometry processing, shape analysis, geometric deep learning, medical applications, and geometric priors for AI.</p>
-          <div class="tags" aria-label="3DiG research areas">
-            <span class="tag">Geometry Processing</span><span class="tag">Shape Analysis</span><span class="tag">Geometric Deep Learning</span><span class="tag">Medical Applications</span><span class="tag">Geometric Priors for AI</span>
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="slab about-slab">
+          <div class="about-side">
+            <figure class="portrait"><img id="portrait" src="assets/profile.PNG" alt="Portrait of Simone Pedico" width="600" height="700"></figure>
           </div>
-          <div class="lab-actions"><a class="primary" href="https://3diglab.github.io/" target="_blank" rel="noopener noreferrer">3DiG Lab website <span>↗</span></a><a class="secondary" href="https://www.disco.unimib.it/it" target="_blank" rel="noopener noreferrer">DISCo website <span>↗</span></a></div>
+          <div class="about-text">
+            <h1 id="name">Simone Pedico</h1>
+            <p class="lead" id="intro">PhD student in Computer Science at the University of Milano-Bicocca.</p>
+            <p class="about-copy" id="about-copy"></p>
+            <div class="news-block" hidden><h2 class="small-head">News</h2><ol id="news" class="news"></ol></div>
+            <div class="actions"><a class="button accent" href="#contact">Let’s connect</a><span id="cv"></span></div>
+          </div>
         </div>
       </div>
     </section>
-    <footer id="contact" class="section content-section"><p class="eyebrow">05 / LET’S CONNECT</p><h2 id="contact-title"></h2><div id="email" class="contact-link"></div><div id="contact-socials" class="contact-socials" aria-label="Professional profiles"></div><div class="footer-details"><div class="contact-address"><p id="address"></p><a id="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=U14%20ABACUS%2C%20Viale%20Sarca%20336%2C%2020125%20Milano" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div><p id="footer-note"></p></div><div class="footer-bottom"><span id="copyright"></span><a href="#home">Back to top ↑</a></div></footer>
+
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Publications</h2>
+          <div class="filter-row"><label class="year-label">Year <select id="year" aria-label="Filter by year"><option value="all">All years</option></select></label></div>
+        </div>
+        <p id="results" class="results visually-hidden" role="status" aria-live="polite"></p>
+        <div id="papers" class="papers"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head"><h2>Personal projects</h2></div>
+        <div class="project-grid" id="project-list"></div>
+      </div>
+    </section>
+
+    <section id="lab" class="section">
+      <div class="container">
+        <div class="slab lab-slab">
+          <div class="lab-copy">
+            <h2>3DiG Research Lab</h2>
+            <p>I am part of 3DiG, the 3D Interpretation and Digital Geometry research laboratory at the University of Milano-Bicocca’s Department of Informatics, Systems and Communication (DISCo).</p>
+            <p>The lab works mainly in computer graphics, developing methods in digital geometry and advanced machine learning for geometric data. Its research spans geometry processing, shape analysis, geometric deep learning, medical applications, and geometric priors for AI.</p>
+            <div class="actions"><a class="button accent" href="https://3diglab.github.io/" target="_blank" rel="noopener noreferrer">3DiG Lab website</a><a class="button" href="https://www.disco.unimib.it/it" target="_blank" rel="noopener noreferrer">DISCo website</a></div>
+          </div>
+          <div class="lab-figure" id="lab-figure" role="img" aria-label="A field of pillars that rises around the pointer, like a height map"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="section contact">
+      <div class="container">
+        <div class="slab contact-slab">
+          <h2 id="contact-title"></h2>
+          <div class="contact-actions">
+            <div id="email" class="contact-email"></div>
+            <div id="contact-socials" class="contact-socials" aria-label="Professional profiles"></div>
+          </div>
+          <div class="contact-address"><p id="address"></p><a id="maps-link" class="text-link neutral" href="https://www.google.com/maps/search/?api=1&amp;query=U14%20ABACUS%2C%20Viale%20Sarca%20336%2C%2020125%20Milano" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>
+          <p id="footer-note"></p>
+        </div>
+        <div class="footer-bottom"><span id="copyright">© Simone Pedico</span><a class="button" href="#about">Back to top</a></div>
+      </div>
+    </footer>
   </main>
-  <dialog id="bib-dialog" aria-labelledby="bib-title"><div class="dialog-heading"><p class="eyebrow">CITATION / BIBTEX</p><button id="close-dialog" aria-label="Close citation">✕</button></div><h2 id="bib-title"></h2><pre><code id="bib-code"></code></pre><button id="copy-bib" class="primary">Copy to clipboard <span>↗</span></button><p id="copy-status" role="status" aria-live="polite"></p></dialog>
-  <noscript><div class="noscript">This portfolio requires JavaScript to display its configurable content. Enable JavaScript and reload.</div></noscript>
+  <dialog id="bib-dialog" aria-labelledby="bib-title"><div class="dialog-heading"><p class="dialog-label">BibTeX citation</p><button id="close-dialog" class="close" type="button" aria-label="Close citation">Close</button></div><h2 id="bib-title"></h2><pre><code id="bib-code"></code></pre><button id="copy-bib" class="button" type="button">Copy to clipboard</button><p id="copy-status" role="status" aria-live="polite"></p></dialog>
+  <noscript><div class="noscript">The publications and projects on this page need JavaScript. Enable it and reload.</div></noscript>
 </body>
 </html>

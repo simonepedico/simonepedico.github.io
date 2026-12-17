@@ -1,26 +1,28 @@
 /* Verified personal and academic content. */
 window.SITE_DATA = {
   profile: {
-    name: 'Simone Pedico', brand: 'SIMONE PEDICO / PERSONAL PAGE', shortRole: 'Geometry Processing · Machine Learning · Computer Vision',
+    name: 'Simone Pedico', brand: 'Personal page',
     title: 'PhD Student in Computer Science',
+    intro: 'PhD student in Computer Science at the University of Milano-Bicocca.',
     headline: ['PhD student, Computer Science.', 'Making things in 3D'],
     bio: 'First-year PhD student at the University of Milano-Bicocca (3DiG Lab), working on geometry processing and computer vision, with a focus on matching, mesh generation and 4D reconstruction.',
     affiliation: 'University of Milano-Bicocca',
     aboutTitle: 'About me.',
     about: 'I am a first-year PhD student at the University of Milano-Bicocca, where I also obtained my Bachelor’s and Master’s degrees in Computer Science. I work under the supervision of Prof. Simone Melzi at the 3DiG Lab. My research interests are mainly in geometry processing and computer vision, with a focus on matching problem, mesh generation, and 4D tracking and reconstruction. I am also interested in 3D art and rendering. As part of my academic work, I also participated in a project on constrained AI, using neuro-symbolic constraints to predict the future positions of skeletal joints in meshes.',
     photo: 'assets/profile.PNG', photoAlt: 'Portrait of Simone Pedico',
-    interests: ['Geometry Processing', 'Shape Correspondence', '3D Generation', 'Machine Learning', 'Mesh Generation', '4D Tracking'],
+    interests: ['Geometry processing', 'Shape correspondence', '3D generation', 'Machine learning', 'Mesh generation', '4D tracking'],
     cv: null, email: 'pedico.simone@gmail.com', emailLabel: 'pedico.simone@gmail.com',
     socials: [
       {label: 'Google Scholar', url: 'https://scholar.google.com/citations?hl=it&user=U2qrt8wAAAAJ&view_op=list_works&authuser=1&gmla=AN_4Zu91U2gOKiRMZU_BvnGSLW3lVtwke8qcDmyzUkmjtSq8qycBKbQBPe3tmURz4HZbEYHIE1y9Bl-v5nKymHpwebhc'},
       {label: 'LinkedIn', url: 'https://www.linkedin.com/in/simone-pedico-092902331/'},
+      {label: 'ORCID', url: 'https://orcid.org/0009-0006-8733-5664'},
       {label: 'GitHub', url: 'https://github.com/simonepedico'}
     ],
-    contactTitle: 'Good research starts\nwith a conversation.',
+    contactTitle: 'Good research starts with a conversation.',
+    emailButton: 'Write me an email',
     address: 'Department of Informatics, Systems and Communication (DISCo)\nU14 – ABACUS Building\nViale Sarca, 336 · 20125 Milano',
     mapsURL: 'https://www.google.com/maps/search/?api=1&query=U14%20ABACUS%2C%20Viale%20Sarca%20336%2C%2020125%20Milano',
-    footerNote: '',
-    publicationIntro: 'Peer-reviewed work on shape correspondence and geometric data.'
+    footerNote: ''
   },
   news: [],
   publications: [
@@ -37,14 +39,14 @@ window.SITE_DATA = {
     }
   ],
   projects: [
-    {label: 'MASTER’S THESIS', title: 'Geometric information for single-view mesh generation', authors: ['Simone Pedico'], description: 'Extends Human3Diffusion to take depth and normal maps alongside the RGB image (7-channel input). Maps are estimated with Marigold, post-processed to match the training data, and the model is fine-tuned on a custom dataset to measure the impact on mesh quality.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/master_thesis/mesh_generation_thesis.pdf', cardUrl: 'https://github.com/simonepedico/Personal_Projects/blob/main/master_thesis/readme.md', linkLabel: 'Read the thesis'},
-    {label: 'BACHELOR’S THESIS', title: 'Shape correspondence with non connectivity-preserving remeshing', authors: ['Simone Pedico'], description: 'Builds a dataset in which meshes of the same subject have different connectivity, so matching cannot rely on recurring triangle patterns, and measures the impact on correspondence accuracy. This work led to TACO, presented at STAG 2024.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/bachelor_thesis/tosca_remesh_thesis.pdf', cardUrl: 'https://github.com/simonepedico/Personal_Projects/blob/main/bachelor_thesis/readme.md', linkLabel: 'Read the thesis'},
-    {label: 'NEURO-SYMBOLIC AI', title: 'Reliability and explainability in PINPOINT', description: 'Compares a standard neural network with a relational neuro-symbolic Markov model for predicting the next frame of human skeletal animations (SURREAL, 24 joints). Symbolic constraints such as joint connectivity, range-of-motion limits and limb symmetry inject prior knowledge directly into training; preliminary results suggest better predictions.', authors: ['Simone Pedico'], url: null, linkLabel: ''},
-    {label: 'DEEP LEARNING', title: 'Human age prediction', authors: ['Davide Piatti', 'Simone Pedico', 'Valentyn Piskovskyi'], description: 'Age regression from facial images comparing transfer learning, multi-task learning and self-supervised learning, then averaging the three into an ensemble that improves every reported metric.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/human_age_prediction/readme.md', linkLabel: 'View on GitHub'},
-    {label: 'MACHINE LEARNING', title: 'Fetal health prediction', authors: ['Simone Pedico', 'Davide Piatti', 'Amedeo Desantis'], description: 'Three-class classification of cardiotocography measurements, comparing feed-forward neural networks with small interpretable decision trees and studying class imbalance, PCA and model complexity.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/fetal_health_prediction/readme.md', linkLabel: 'View on GitHub'},
-    {label: 'INFORMATION RETRIEVAL', title: 'TG3E: historical retrieval for 19th-century newspapers', authors: ['Simone Pedico', 'Valentyn Piskovskyi'], description: 'A retrieval system for historical newspapers comparing TF-IDF, BM25, PL2 and DLH13, plus DLH13 variants with lemmatization, geographic expansion and named entities, evaluated with MAP, precision, recall and nDCG.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/TG3E/readme.md', linkLabel: 'View on GitHub'},
-    {label: 'CAUSAL INFERENCE', title: 'Causal effects of canopy management', authors: ['Simone Pedico'], description: 'A structural causal model of how canopy-management treatments affect Sangiovese grapes, using regression-based g-computation to answer six queries on total, direct and mediated effects.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/Causal_effect_of_canopy_management/readme.md', linkLabel: 'View on GitHub'},
-    {label: 'DIGITAL DESIGN', title: 'Moving average filter', authors: ['Simone Pedico', 'Davide Piatti'], description: 'A modular VHDL moving-average filter built from a FIFO, arithmetic logic, an accumulator and a power-of-two division stage, with component and file-driven testbenches.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/moving_average_filter/readme.md', linkLabel: 'View on GitHub'}
+    {label: 'Master’s thesis', title: 'Geometric information for single-view mesh generation', authors: ['Simone Pedico'], description: 'Extends Human3Diffusion to take depth and normal maps alongside the RGB image (7-channel input). Maps are estimated with Marigold, post-processed to match the training data, and the model is fine-tuned on a custom dataset to measure the impact on mesh quality.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/master_thesis/mesh_generation_thesis.pdf', cardUrl: 'https://github.com/simonepedico/Personal_Projects/blob/main/master_thesis/readme.md', linkLabel: 'Read the thesis'},
+    {label: 'Bachelor’s thesis', title: 'Shape correspondence with non connectivity-preserving remeshing', authors: ['Simone Pedico'], description: 'Builds a dataset in which meshes of the same subject have different connectivity, so matching cannot rely on recurring triangle patterns, and measures the impact on correspondence accuracy. This work led to TACO, presented at STAG 2024.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/bachelor_thesis/tosca_remesh_thesis.pdf', cardUrl: 'https://github.com/simonepedico/Personal_Projects/blob/main/bachelor_thesis/readme.md', linkLabel: 'Read the thesis'},
+    {label: 'Neuro-symbolic AI', title: 'Reliability and explainability in PINPOINT', description: 'Compares a standard neural network with a relational neuro-symbolic Markov model for predicting the next frame of human skeletal animations (SURREAL, 24 joints). Symbolic constraints such as joint connectivity, range-of-motion limits and limb symmetry inject prior knowledge directly into training; preliminary results suggest better predictions.', authors: ['Simone Pedico'], url: null, linkLabel: ''},
+    {label: 'Deep learning', title: 'Human age prediction', authors: ['Davide Piatti', 'Simone Pedico', 'Valentyn Piskovskyi'], description: 'Age regression from facial images comparing transfer learning, multi-task learning and self-supervised learning, then averaging the three into an ensemble that improves every reported metric.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/human_age_prediction/readme.md', linkLabel: 'View on GitHub'},
+    {label: 'Machine learning', title: 'Fetal health prediction', authors: ['Simone Pedico', 'Davide Piatti', 'Amedeo Desantis'], description: 'Three-class classification of cardiotocography measurements, comparing feed-forward neural networks with small interpretable decision trees and studying class imbalance, PCA and model complexity.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/fetal_health_prediction/readme.md', linkLabel: 'View on GitHub'},
+    {label: 'Information retrieval', title: 'TG3E: historical retrieval for 19th-century newspapers', authors: ['Simone Pedico', 'Valentyn Piskovskyi'], description: 'A retrieval system for historical newspapers comparing TF-IDF, BM25, PL2 and DLH13, plus DLH13 variants with lemmatization, geographic expansion and named entities, evaluated with MAP, precision, recall and nDCG.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/TG3E/readme.md', linkLabel: 'View on GitHub'},
+    {label: 'Causal inference', title: 'Causal effects of canopy management', authors: ['Simone Pedico'], description: 'A structural causal model of how canopy-management treatments affect Sangiovese grapes, using regression-based g-computation to answer six queries on total, direct and mediated effects.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/Causal_effect_of_canopy_management/readme.md', linkLabel: 'View on GitHub'},
+    {label: 'Digital design', title: 'Moving average filter', authors: ['Simone Pedico', 'Davide Piatti'], description: 'A modular VHDL moving-average filter built from a FIFO, arithmetic logic, an accumulator and a power-of-two division stage, with component and file-driven testbenches.', url: 'https://github.com/simonepedico/Personal_Projects/blob/main/moving_average_filter/readme.md', linkLabel: 'View on GitHub'}
   ],
   service: [],
   scene: {maxPixelRatio: 1.7, desktopSegments: 128, mobileSegments: 64}
